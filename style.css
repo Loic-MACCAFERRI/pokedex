@@ -1,0 +1,383 @@
+/* =========================================================
+   MINI POKÉDEX - feuille de style commune à toutes les pages
+
+   Pour changer la couleur d'une page, il suffit de changer
+   le type sur la balise body :
+       <body data-type="eau">
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap");
+
+/* COULEURS COMMUNES */
+:root {
+    color-scheme: light;
+    --dark-text: #1b2238;
+    --ink: var(--dark-text);
+    --ink-soft: #4d556e;
+    --navy: #202943;
+    --paper: #ffffff;
+    --neutral: #e9ebf1;
+    --button: var(--navy);
+    --page-width: 1100px;
+    --gutter: max(20px, calc((100% - var(--page-width)) / 2));
+}
+
+/* MODE SOMBRE (activé par le bouton, voir theme.js) */
+[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #eef0f7;
+    --ink-soft: #b4bbd0;
+    --paper: #131828;
+    --neutral: #2a3350;
+    --button: #46527a;
+}
+
+/* COULEURS CALCULEES A PARTIR DU TYPE
+   --accent      couleur vive (bannière, barres, menu)
+   --accent-deep version foncée, lisible en texte sur fond clair
+   --on-accent   couleur du texte posé sur --accent
+   --accent-text couleur des noms de créatures
+   --bar         couleur des barres de stats
+   --tint        version très légère, pour les fonds */
+body,
+[data-type] {
+    --accent: #a9a79f;
+    --accent-deep: #625f57;
+    --on-accent: var(--dark-text);
+    --accent-text: var(--accent-deep);
+    --bar: var(--accent);
+    --tint: color-mix(in srgb, var(--accent) 24%, var(--paper));
+}
+
+/* COULEURS DES TYPES */
+[data-type="normal"]   { --accent: #a9a79f; --accent-deep: #625f57; }
+[data-type="feu"]      { --accent: #f07832; --accent-deep: #c94d24; }
+[data-type="eau"]      { --accent: #4a9bf0; --accent-deep: #1b5eae; }
+[data-type="plante"]   { --accent: #55b750; --accent-deep: #27742c; }
+[data-type="electrik"] { --accent: #f8cc2c; --accent-deep: #856200; }
+[data-type="glace"]    { --accent: #74d6da; --accent-deep: #17717b; }
+[data-type="combat"]   { --accent: #bf3430; --accent-deep: #972321; --on-accent: white; }
+[data-type="poison"]   { --accent: #a441c0; --accent-deep: #7b2b94; --on-accent: white; }
+[data-type="sol"]      { --accent: #deb25f; --accent-deep: #835817; }
+[data-type="vol"]      { --accent: #9bb8f5; --accent-deep: #415fa8; }
+[data-type="psy"]      { --accent: #f56a94; --accent-deep: #b52858; }
+[data-type="insecte"]  { --accent: #a9c12b; --accent-deep: #5d6d0e; }
+[data-type="roche"]    { --accent: #a58d5d; --accent-deep: #6a5729; }
+[data-type="spectre"]  { --accent: #6d5296; --accent-deep: #513a78; --on-accent: white; }
+[data-type="dragon"]   { --accent: #4549e0; --accent-deep: #3236b4; --on-accent: white; }
+[data-type="tenebres"] { --accent: #4e444d; --accent-deep: #3b333a; --on-accent: white; }
+[data-type="acier"]    { --accent: #86a5bb; --accent-deep: #456176; }
+[data-type="fee"]      { --accent: #f5a6d8; --accent-deep: #a83c83; }
+
+/* En mode sombre, les noms utilisent une version éclaircie du type */
+[data-theme="dark"] body,
+[data-theme="dark"] [data-type] {
+    --accent-text: color-mix(in srgb, var(--accent) 65%, white);
+}
+
+/* Types foncés : leurs barres seraient invisibles sur fond sombre */
+[data-theme="dark"] :is([data-type="combat"], [data-type="poison"], [data-type="spectre"], [data-type="dragon"], [data-type="tenebres"]) {
+    --bar: var(--accent-text);
+}
+
+/* STYLE GENERAL */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Gabarito", "Trebuchet MS", sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    background-color: var(--paper);
+    color: var(--ink);
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+
+/* MENU DE NAVIGATION */
+header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 22px var(--gutter);
+}
+
+header h1 {
+    font-size: 1.375rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+/* BOUTON MODE CLAIR / SOMBRE */
+.theme-toggle {
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 10px;
+    background-color: var(--button);
+    color: white;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background-color: var(--accent);
+    color: var(--on-accent);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    gap: 6px;
+}
+
+nav a {
+    padding: 6px 13px;
+    border-radius: 8px;
+    background-color: var(--tint);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+/* Le lien Accueil n'a pas de type : il reste neutre */
+nav a:not([data-type]) {
+    --accent: var(--button);
+    --on-accent: white;
+    --tint: var(--neutral);
+}
+
+nav a:hover,
+nav a.active {
+    background-color: var(--accent);
+    color: var(--on-accent);
+}
+
+nav a.active {
+    font-weight: 700;
+}
+
+/* BANNIERE */
+.banner {
+    padding: clamp(36px, 6vw, 72px) var(--gutter);
+    background-color: var(--accent);
+    color: var(--on-accent);
+}
+
+.banner h2 {
+    font-size: clamp(3.25rem, 12vw, 8.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+}
+
+.banner p {
+    margin-top: 28px;
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+/* CONTENU PRINCIPAL */
+main {
+    padding: 56px var(--gutter) 64px;
+}
+
+.intro {
+    margin-bottom: 32px;
+}
+
+.intro h2 {
+    font-size: clamp(1.625rem, 3vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.intro p {
+    margin-top: 6px;
+    color: var(--ink-soft);
+}
+
+.creatures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 44px 28px;
+}
+
+/* CARTE CREATURE */
+.card img {
+    display: block;
+    width: 100%;
+    height: 280px;
+    padding: 20px;
+    object-fit: contain;
+    border-radius: 28px;
+    background-color: var(--tint);
+    color: var(--accent-text);
+}
+
+.card h3 {
+    margin-top: 20px;
+    color: var(--accent-text);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.description {
+    min-height: 3em;
+    margin-top: 8px;
+    color: var(--ink-soft);
+}
+
+.stats {
+    display: grid;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+/* Une stat tient sur une ligne : nom, barre, valeur */
+.stat {
+    display: grid;
+    grid-template-columns: 4.25rem 1fr 2rem;
+    align-items: center;
+    gap: 10px;
+}
+
+.stat-label {
+    display: contents;
+}
+
+.stat-label span {
+    grid-row: 1;
+}
+
+.stat-label span:last-child {
+    grid-column: 3;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* La barre est découpée en 10 segments de 10 points */
+.bar {
+    grid-row: 1;
+    grid-column: 2;
+    height: 14px;
+    background-color: var(--tint);
+    -webkit-mask-image: repeating-linear-gradient(90deg, black 0 calc(10% - 3px), transparent calc(10% - 3px) 10%);
+    mask-image: repeating-linear-gradient(90deg, black 0 calc(10% - 3px), transparent calc(10% - 3px) 10%);
+}
+
+.progress {
+    height: 100%;
+    background-color: var(--bar);
+    animation: remplir 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes remplir {
+    from { width: 0; }
+}
+
+/* ENCADRE CONSEIL */
+.tip {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 10px 40px;
+    margin-top: 64px;
+    padding: 28px 32px;
+    border-radius: 16px;
+    background-color: var(--tint);
+}
+
+.tip h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.tip p {
+    max-width: 62ch;
+}
+
+/* BOUTON RETOUR */
+.back {
+    display: block;
+    width: fit-content;
+    margin-top: 32px;
+    padding: 13px 22px;
+    border-radius: 10px;
+    background-color: var(--button);
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back:hover {
+    background-color: var(--accent);
+    color: var(--on-accent);
+}
+
+/* PIED DE PAGE */
+footer {
+    padding: 24px var(--gutter);
+    background-color: var(--navy);
+    color: white;
+    font-size: 0.9375rem;
+}
+
+/* PETITS ECRANS */
+@media (max-width: 640px) {
+    /* Le menu défile sur le côté au lieu de prendre 6 lignes */
+    nav {
+        flex-wrap: nowrap;
+        margin-inline: -20px;
+        padding: 4px 20px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    nav a {
+        flex-shrink: 0;
+        padding-block: 10px;
+    }
+
+    main {
+        padding-block: 40px 48px;
+    }
+
+    .description {
+        min-height: 0;
+    }
+
+    .tip {
+        grid-template-columns: 1fr;
+        padding: 24px;
+    }
+}
+
+/* ANIMATIONS REDUITES (réglage du système) */
+@media (prefers-reduced-motion: reduce) {
+    .progress {
+        animation: none;
+    }
+}
