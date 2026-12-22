@@ -345,6 +345,67 @@ footer {
     font-size: 0.9375rem;
 }
 
+/* PAGE D'ACCUEIL */
+.banner-accueil {
+    --stripe: 14px;
+    position: relative;
+    padding-bottom: calc(clamp(36px, 6vw, 72px) + var(--stripe));
+    background-color: var(--navy);
+    color: white;
+}
+
+/* Bande avec les 18 couleurs de types sous la bannière */
+.banner-accueil::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--stripe);
+    background: linear-gradient(90deg,
+        #a9a79f 0 5.556%, #f07832 0 11.111%, #4a9bf0 0 16.667%,
+        #55b750 0 22.222%, #f8cc2c 0 27.778%, #74d6da 0 33.333%,
+        #bf3430 0 38.889%, #a441c0 0 44.444%, #deb25f 0 50%,
+        #9bb8f5 0 55.556%, #f56a94 0 61.111%, #a9c12b 0 66.667%,
+        #a58d5d 0 72.222%, #6d5296 0 77.778%, #4549e0 0 83.333%,
+        #4e444d 0 88.889%, #86a5bb 0 94.444%, #f5a6d8 0);
+}
+
+[data-theme="dark"] .banner-accueil {
+    background-color: #1f2740;
+}
+
+.types {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr));
+    gap: 14px;
+}
+
+/* Une tuile par type, dans la couleur du type */
+.type {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    min-height: 128px;
+    padding: 18px;
+    border-radius: 18px;
+    background-color: var(--accent);
+    color: var(--on-accent);
+    font-size: 1.375rem;
+    font-weight: 800;
+    line-height: 1.1;
+    text-decoration: none;
+}
+
+.type:hover {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+
+.type-emoji {
+    font-size: 2rem;
+    line-height: 1;
+}
+
 /* PETITS ECRANS */
 @media (max-width: 640px) {
     /* Le menu défile sur le côté au lieu de prendre 6 lignes */
@@ -372,6 +433,11 @@ footer {
     .tip {
         grid-template-columns: 1fr;
         padding: 24px;
+    }
+
+    .type {
+        min-height: 108px;
+        font-size: 1.1875rem;
     }
 }
 
