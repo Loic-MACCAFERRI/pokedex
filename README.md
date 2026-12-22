@@ -10,8 +10,6 @@ Le projet est un site statique : il ne nécessite ni installation ni serveur.
 2. Ouvre l’une des pages HTML dans le dossier `pages` avec ton navigateur, par exemple `pages/eau.html`.
 3. Utilise le menu en haut de page pour passer d’un type à l’autre.
 
-> Le menu contient également un lien « Accueil » vers `index.html`, mais ce fichier n’est pas présent dans le projet pour le moment. Ouvre directement une page de type pour commencer.
-
 ## Types disponibles
 
 Normal, Feu, Eau, Plante, Électrik, Glace, Combat, Poison, Sol, Vol, Psy, Insecte, Roche, Spectre, Dragon, Ténèbres, Acier et Fée.
@@ -57,8 +55,6 @@ This is a static website, so no installation or server is required.
 1. Open the project folder.
 2. Open any HTML page in the `pages` folder in your browser, for example `pages/eau.html`.
 3. Use the menu at the top of the page to browse the different types.
-
-> The menu also includes an “Accueil” link to `index.html`, but that file is not currently included in the project. Open a type page directly to get started.
 
 ### Available types
 
