@@ -13,13 +13,15 @@
 
     <!-- MENU DE NAVIGATION -->
     <header>
-        <h1>MINI POKÉDEX</h1>
+        <h1><a href="../index.html">MINI POKÉDEX</a></h1>
 
-        <button type="button" class="theme-toggle">🌙 Mode sombre</button>
+        <div class="header-actions">
+            <a href="../index.html" class="home-link">Accueil</a>
+            <button type="button" class="theme-toggle">🌙 Mode sombre</button>
+        </div>
 
-        <nav>
-            <a href="../index.html">Accueil</a>
-            <a href="normal.html" data-type="normal" class="active">Normal</a>
+        <nav aria-label="Types de créatures">
+            <a href="normal.html" data-type="normal" class="active" aria-current="page">Normal</a>
             <a href="feu.html" data-type="feu">Feu</a>
             <a href="eau.html" data-type="eau">Eau</a>
             <a href="plante.html" data-type="plante">Plante</a>

@@ -107,13 +107,13 @@ button:focus-visible {
     outline-offset: 3px;
 }
 
-/* MENU DE NAVIGATION */
+/* BARRE DU HAUT */
 header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 14px;
-    padding: 22px var(--gutter);
+    gap: 16px 20px;
+    padding: 18px var(--gutter) 20px;
 }
 
 header h1 {
@@ -122,57 +122,111 @@ header h1 {
     line-height: 1.2;
 }
 
-/* BOUTON MODE CLAIR / SOMBRE */
+/* Le titre ramène à l'accueil */
+header h1 a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Petite Poké Ball dessinée en CSS devant le titre */
+header h1 a::before {
+    content: "";
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border: 2px solid #1b2238;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, white 0 3px, #1b2238 3px 5.5px, transparent 5.5px),
+        linear-gradient(#e5483b 0 45%, #1b2238 45% 55%, white 55%);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Lien Accueil et bouton mode clair / sombre */
+.home-link,
 .theme-toggle {
-    padding: 9px 14px;
+    padding: 8px 14px;
     border: 0;
     border-radius: 10px;
-    background-color: var(--button);
-    color: white;
+    background-color: var(--neutral);
+    color: var(--ink);
     font: inherit;
     font-size: 0.9375rem;
     font-weight: 600;
     line-height: 1.5;
+    text-decoration: none;
     cursor: pointer;
 }
 
+.home-link:hover,
 .theme-toggle:hover {
     background-color: var(--accent);
     color: var(--on-accent);
 }
 
-nav {
-    display: flex;
-    flex-wrap: wrap;
+/* MENU DES TYPES : 9 par ligne */
+header nav {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
     grid-column: 1 / -1;
-    gap: 6px;
+    gap: 4px;
 }
 
-nav a {
-    padding: 6px 13px;
-    border-radius: 8px;
-    background-color: var(--tint);
+header nav a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 9px;
     color: var(--ink);
     font-size: 0.9375rem;
     font-weight: 500;
+    white-space: nowrap;
     text-decoration: none;
 }
 
-/* Le lien Accueil n'a pas de type : il reste neutre */
-nav a:not([data-type]) {
-    --accent: var(--button);
-    --on-accent: white;
-    --tint: var(--neutral);
+/* Pastille de la couleur du type */
+header nav a::before {
+    content: "";
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--bar);
 }
 
-nav a:hover,
-nav a.active {
+header nav a:hover {
+    background-color: var(--tint);
+}
+
+/* Type de la page actuelle */
+header nav a.active {
     background-color: var(--accent);
     color: var(--on-accent);
+    font-weight: 700;
 }
 
-nav a.active {
-    font-weight: 700;
+header nav a.active::before {
+    background-color: currentColor;
+}
+
+/* En mode sombre, un contour rend visibles les types foncés */
+[data-theme="dark"] header nav a.active {
+    box-shadow: 0 0 0 2px var(--bar);
+}
+
+@media (max-width: 960px) {
+    header nav {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
 }
 
 /* BANNIERE */
@@ -408,18 +462,23 @@ footer {
 
 /* PETITS ECRANS */
 @media (max-width: 640px) {
-    /* Le menu défile sur le côté au lieu de prendre 6 lignes */
-    nav {
-        flex-wrap: nowrap;
+    /* Le titre suffit pour revenir à l'accueil */
+    .home-link {
+        display: none;
+    }
+
+    /* Le menu défile sur le côté au lieu de prendre 3 lignes */
+    header nav {
+        display: flex;
         margin-inline: -20px;
         padding: 4px 20px;
         overflow-x: auto;
         scrollbar-width: none;
     }
 
-    nav a {
+    header nav a {
         flex-shrink: 0;
-        padding-block: 10px;
+        padding-block: 9px;
     }
 
     main {
