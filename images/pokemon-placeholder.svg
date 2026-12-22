@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
-  <title id="title">Illustration indisponible</title>
-  <desc id="desc">Aucune image n’est disponible pour ce Pokémon dans le projet.</desc>
-  <rect width="640" height="420" rx="36" fill="#eceef4" />
-  <circle cx="320" cy="170" r="78" fill="#d5d9e5" />
-  <path d="M242 170h156M320 92v156" stroke="#aab1c3" stroke-width="18" stroke-linecap="round" />
-  <text x="320" y="310" text-anchor="middle" fill="#4d556e" font-family="Arial, sans-serif" font-size="27" font-weight="700">Illustration indisponible</text>
-</svg>
