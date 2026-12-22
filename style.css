@@ -33,7 +33,9 @@
 }
 
 /* COULEURS CALCULEES A PARTIR DU TYPE
-   --accent      couleur vive (bannière, barres, menu)
+   --type        couleur vive du type (voir la liste plus bas)
+   --accent      couleur des grandes surfaces (bannière, tuiles, menu) :
+                 pastel en mode clair, vive en mode sombre
    --accent-deep version foncée, lisible en texte sur fond clair
    --on-accent   couleur du texte posé sur --accent
    --accent-text couleur des noms de créatures
@@ -41,38 +43,47 @@
    --tint        version très légère, pour les fonds */
 body,
 [data-type] {
-    --accent: #a9a79f;
+    --type: #a9a79f;
     --accent-deep: #625f57;
+    --on-type: var(--dark-text);
+
+    /* Mode clair : versions pastel du type */
+    --accent: color-mix(in srgb, var(--type) 55%, white);
     --on-accent: var(--dark-text);
     --accent-text: var(--accent-deep);
-    --bar: var(--accent);
-    --tint: color-mix(in srgb, var(--accent) 24%, var(--paper));
+    --bar: color-mix(in srgb, var(--type) 80%, white);
+    --tint: color-mix(in srgb, var(--type) 16%, var(--paper));
 }
 
-/* COULEURS DES TYPES */
-[data-type="normal"]   { --accent: #a9a79f; --accent-deep: #625f57; }
-[data-type="feu"]      { --accent: #f07832; --accent-deep: #c94d24; }
-[data-type="eau"]      { --accent: #4a9bf0; --accent-deep: #1b5eae; }
-[data-type="plante"]   { --accent: #55b750; --accent-deep: #27742c; }
-[data-type="electrik"] { --accent: #f8cc2c; --accent-deep: #856200; }
-[data-type="glace"]    { --accent: #74d6da; --accent-deep: #17717b; }
-[data-type="combat"]   { --accent: #bf3430; --accent-deep: #972321; --on-accent: white; }
-[data-type="poison"]   { --accent: #a441c0; --accent-deep: #7b2b94; --on-accent: white; }
-[data-type="sol"]      { --accent: #deb25f; --accent-deep: #835817; }
-[data-type="vol"]      { --accent: #9bb8f5; --accent-deep: #415fa8; }
-[data-type="psy"]      { --accent: #f56a94; --accent-deep: #b52858; }
-[data-type="insecte"]  { --accent: #a9c12b; --accent-deep: #5d6d0e; }
-[data-type="roche"]    { --accent: #a58d5d; --accent-deep: #6a5729; }
-[data-type="spectre"]  { --accent: #6d5296; --accent-deep: #513a78; --on-accent: white; }
-[data-type="dragon"]   { --accent: #4549e0; --accent-deep: #3236b4; --on-accent: white; }
-[data-type="tenebres"] { --accent: #4e444d; --accent-deep: #3b333a; --on-accent: white; }
-[data-type="acier"]    { --accent: #86a5bb; --accent-deep: #456176; }
-[data-type="fee"]      { --accent: #f5a6d8; --accent-deep: #a83c83; }
+/* COULEURS DES TYPES
+   --on-type : couleur du texte sur la couleur vive (mode sombre) */
+[data-type="normal"]   { --type: #a9a79f; --accent-deep: #625f57; }
+[data-type="feu"]      { --type: #f07832; --accent-deep: #c94d24; }
+[data-type="eau"]      { --type: #4a9bf0; --accent-deep: #1b5eae; }
+[data-type="plante"]   { --type: #55b750; --accent-deep: #27742c; }
+[data-type="electrik"] { --type: #f8cc2c; --accent-deep: #856200; }
+[data-type="glace"]    { --type: #74d6da; --accent-deep: #17717b; }
+[data-type="combat"]   { --type: #bf3430; --accent-deep: #972321; --on-type: white; }
+[data-type="poison"]   { --type: #a441c0; --accent-deep: #7b2b94; --on-type: white; }
+[data-type="sol"]      { --type: #deb25f; --accent-deep: #835817; }
+[data-type="vol"]      { --type: #9bb8f5; --accent-deep: #415fa8; }
+[data-type="psy"]      { --type: #f56a94; --accent-deep: #b52858; }
+[data-type="insecte"]  { --type: #a9c12b; --accent-deep: #5d6d0e; }
+[data-type="roche"]    { --type: #a58d5d; --accent-deep: #6a5729; }
+[data-type="spectre"]  { --type: #6d5296; --accent-deep: #513a78; --on-type: white; }
+[data-type="dragon"]   { --type: #4549e0; --accent-deep: #3236b4; --on-type: white; }
+[data-type="tenebres"] { --type: #4e444d; --accent-deep: #3b333a; --on-type: white; }
+[data-type="acier"]    { --type: #86a5bb; --accent-deep: #456176; }
+[data-type="fee"]      { --type: #f5a6d8; --accent-deep: #a83c83; }
 
-/* En mode sombre, les noms utilisent une version éclaircie du type */
+/* Mode sombre : couleurs vives, noms en version éclaircie */
 [data-theme="dark"] body,
 [data-theme="dark"] [data-type] {
-    --accent-text: color-mix(in srgb, var(--accent) 65%, white);
+    --accent: var(--type);
+    --on-accent: var(--on-type);
+    --accent-text: color-mix(in srgb, var(--type) 65%, white);
+    --bar: var(--type);
+    --tint: color-mix(in srgb, var(--type) 24%, var(--paper));
 }
 
 /* Types foncés : leurs barres seraient invisibles sur fond sombre */
@@ -107,13 +118,13 @@ button:focus-visible {
     outline-offset: 3px;
 }
 
-/* MENU DE NAVIGATION */
+/* BARRE DU HAUT */
 header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 14px;
-    padding: 22px var(--gutter);
+    gap: 16px 20px;
+    padding: 18px var(--gutter) 20px;
 }
 
 header h1 {
@@ -122,57 +133,111 @@ header h1 {
     line-height: 1.2;
 }
 
-/* BOUTON MODE CLAIR / SOMBRE */
+/* Le titre ramène à l'accueil */
+header h1 a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Petite Poké Ball dessinée en CSS devant le titre */
+header h1 a::before {
+    content: "";
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border: 2px solid #1b2238;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, white 0 3px, #1b2238 3px 5.5px, transparent 5.5px),
+        linear-gradient(#e5483b 0 45%, #1b2238 45% 55%, white 55%);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Lien Accueil et bouton mode clair / sombre */
+.home-link,
 .theme-toggle {
-    padding: 9px 14px;
+    padding: 8px 14px;
     border: 0;
     border-radius: 10px;
-    background-color: var(--button);
-    color: white;
+    background-color: var(--neutral);
+    color: var(--ink);
     font: inherit;
     font-size: 0.9375rem;
     font-weight: 600;
     line-height: 1.5;
+    text-decoration: none;
     cursor: pointer;
 }
 
+.home-link:hover,
 .theme-toggle:hover {
     background-color: var(--accent);
     color: var(--on-accent);
 }
 
-nav {
-    display: flex;
-    flex-wrap: wrap;
+/* MENU DES TYPES : 9 par ligne */
+header nav {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
     grid-column: 1 / -1;
-    gap: 6px;
+    gap: 4px;
 }
 
-nav a {
-    padding: 6px 13px;
-    border-radius: 8px;
-    background-color: var(--tint);
+header nav a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 9px;
     color: var(--ink);
     font-size: 0.9375rem;
     font-weight: 500;
+    white-space: nowrap;
     text-decoration: none;
 }
 
-/* Le lien Accueil n'a pas de type : il reste neutre */
-nav a:not([data-type]) {
-    --accent: var(--button);
-    --on-accent: white;
-    --tint: var(--neutral);
+/* Pastille de la couleur du type */
+header nav a::before {
+    content: "";
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--bar);
 }
 
-nav a:hover,
-nav a.active {
+header nav a:hover {
+    background-color: var(--tint);
+}
+
+/* Type de la page actuelle */
+header nav a.active {
     background-color: var(--accent);
     color: var(--on-accent);
+    font-weight: 700;
 }
 
-nav a.active {
-    font-weight: 700;
+header nav a.active::before {
+    background-color: currentColor;
+}
+
+/* En mode sombre, un contour rend visibles les types foncés */
+[data-theme="dark"] header nav a.active {
+    box-shadow: 0 0 0 2px var(--bar);
+}
+
+@media (max-width: 1100px) {
+    header nav {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
 }
 
 /* BANNIERE */
@@ -369,8 +434,17 @@ footer {
         #4e444d 0 88.889%, #86a5bb 0 94.444%, #f5a6d8 0);
 }
 
+/* Mode clair : la bande passe en pastel, comme le reste */
+.banner-accueil::after {
+    box-shadow: inset 0 0 0 100px rgb(255 255 255 / 45%);
+}
+
 [data-theme="dark"] .banner-accueil {
     background-color: #1f2740;
+}
+
+[data-theme="dark"] .banner-accueil::after {
+    box-shadow: none;
 }
 
 .types {
@@ -408,18 +482,23 @@ footer {
 
 /* PETITS ECRANS */
 @media (max-width: 640px) {
-    /* Le menu défile sur le côté au lieu de prendre 6 lignes */
-    nav {
-        flex-wrap: nowrap;
-        margin-inline: -20px;
-        padding: 4px 20px;
+    header { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding-inline: 16px; }
+    header h1 { font-size: 1.05rem; }
+    .header-actions { gap: 6px; }
+    .home-link, .theme-toggle { padding: 7px 9px; font-size: .8rem; }
+
+    /* Le menu défile sur le côté au lieu de prendre 3 lignes */
+    header nav {
+        display: flex;
+        margin-inline: -16px;
+        padding: 4px 16px;
         overflow-x: auto;
         scrollbar-width: none;
     }
 
-    nav a {
+    header nav a {
         flex-shrink: 0;
-        padding-block: 10px;
+        padding-block: 9px;
     }
 
     main {

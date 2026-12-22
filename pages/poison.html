@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mini Pokédex - Type Poison</title>
 
+    <link rel="icon" href="../favicon.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <link rel="stylesheet" href="../style.css">
     <script src="../theme.js"></script>
 </head>
@@ -13,12 +16,14 @@
 
     <!-- MENU DE NAVIGATION -->
     <header>
-        <h1>MINI POKÉDEX</h1>
+        <h1><a href="../index.html">MINI POKÉDEX</a></h1>
 
-        <button type="button" class="theme-toggle">🌙 Mode sombre</button>
+        <div class="header-actions">
+            <a href="../index.html" class="home-link">Accueil</a>
+            <button type="button" class="theme-toggle">🌙 Mode sombre</button>
+        </div>
 
-        <nav>
-            <a href="../index.html">Accueil</a>
+        <nav aria-label="Types de créatures">
             <a href="normal.html" data-type="normal">Normal</a>
             <a href="feu.html" data-type="feu">Feu</a>
             <a href="eau.html" data-type="eau">Eau</a>
@@ -26,7 +31,7 @@
             <a href="electrik.html" data-type="electrik">Électrik</a>
             <a href="glace.html" data-type="glace">Glace</a>
             <a href="combat.html" data-type="combat">Combat</a>
-            <a href="poison.html" data-type="poison" class="active">Poison</a>
+            <a href="poison.html" data-type="poison" class="active" aria-current="page">Poison</a>
             <a href="sol.html" data-type="sol">Sol</a>
             <a href="vol.html" data-type="vol">Vol</a>
             <a href="psy.html" data-type="psy">Psy</a>
@@ -102,37 +107,37 @@
                 <img src="../images/poison-2.png"
                      alt="Illustration de la créature 2">
 
-                <h3>Ectoplasma</h3>
+                <h3>Drascore</h3>
 
                 <p class="description">
-                   On dit qu’Ectoplasma surgit parfois des ténèbres pour prendre la vie des personnes égarées en montagne.
+                  Sa férocité lui a valu le surnom de « démon du désert », mais face à un Hippodocus, il est parfaitement docile et évite de le provoquer.
                 </p>
 
                 <div class="stats">
                     <div class="stat">
                         <div class="stat-label">
-                            <span>PV</span><span>60</span>
+                            <span>PV</span><span>70</span>
                         </div>
                         <div class="bar">
-                            <div class="progress" style="width:35%"></div>
+                            <div class="progress" style="width:40%"></div>
                         </div>
                     </div>
 
                     <div class="stat">
                         <div class="stat-label">
-                            <span>Attaque</span><span>65</span>
+                            <span>Attaque</span><span>90</span>
                         </div>
                         <div class="bar">
-                            <div class="progress" style="width:37%"></div>
+                            <div class="progress" style="width:49%"></div>
                         </div>
                     </div>
 
                     <div class="stat">
                         <div class="stat-label">
-                            <span>Défense</span><span>60</span>
+                            <span>Défense</span><span>110</span>
                         </div>
                         <div class="bar">
-                            <div class="progress" style="width:30%"></div>
+                            <div class="progress" style="width:53%"></div>
                         </div>
                     </div>
                 </div>
